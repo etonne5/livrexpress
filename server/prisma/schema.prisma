@@ -1,0 +1,16 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Livraison {
+  id           Int      @id @default(autoincrement())
+  clientNom    String
+  clientTel    String
+  adresse      String
+  statut       String   @default("EN_ATTENTE")
+  dateCreation DateTime @default(now())
+}
